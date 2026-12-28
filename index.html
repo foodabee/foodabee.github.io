@@ -1,50 +1,404 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <meta charset="UTF-8" />
-  <link rel="icon" href="/favicon.ico" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Foodabee</title>
-
-  <script src="https://www.gstatic.com/firebasejs/8.7.1/firebase-app.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/8.7.1/firebase-auth.js"></script>
-
-
-  <!-- Start Single Page Apps for GitHub Pages -->
-  <script type="text/javascript">
-    // Single Page Apps for GitHub Pages
-    // MIT License
-    // https://github.com/rafgraph/spa-github-pages
-    // This script checks to see if a redirect is present in the query string,
-    // converts it back into the correct url and adds it to the
-    // browser's history using window.history.replaceState(...),
-    // which won't cause the browser to attempt to load the new url.
-    // When the single page app is loaded further down in this file,
-    // the correct url will be waiting in the browser's history for
-    // the single page app to route accordingly.
-    (function (l) {
-      if (l.search[1] === '/') {
-        var decoded = l.search.slice(1).split('&').map(function (s) {
-          return s.replace(/~and~/g, '&')
-        }).join('?');
-        window.history.replaceState(null, null,
-          l.pathname.slice(0, -1) + decoded + l.hash
-        );
-      }
-    }(window.location))
-  </script>
-  <!-- End Single Page Apps for GitHub Pages -->
-  <script type="module" crossorigin src="/assets/index.2f0163bd.js"></script>
-  <link rel="modulepreload" href="/assets/vendor.fea736de.js">
-  <link rel="stylesheet" href="/assets/index.d58c5d36.css">
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foodabee: Creative Food Play — Make Food &amp; Grow Your Monster</title>
+  <link rel="stylesheet" href="/site.css">
+  <meta name="description" content="Foodabee is where creative food play meets virtual pet fun. Make 20+ foods and treats, then feed Bee, a friendly blue monster, and watch him grow. Ad-free, for ages 4+, on iPad and iPhone.">
+  <meta name="apple-itunes-app" content="app-id=1518253939">
+  <meta property="og:title" content="Foodabee: Creative Food Play">
+  <meta property="og:description" content="Make food and grow your monster. Ad-free creative food play for kids on iPad and iPhone.">
+  <meta property="og:image" content="https://foodabee.com/img/bee_icon.png">
+  <meta property="og:url" content="https://foodabee.com/">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/img/bee_icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
 </head>
+<body class="bg-light-background text-light-on-background font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-<body class="bg-white  ">
-  <div id="app" class=""></div>
+    <!-- Top Site Navigation -->
+    <header class="sticky top-0 z-30 bg-light-surface/95 border-b border-light-outline-variant/50">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="#top" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-full pr-gutter-sm">
+          <img src="img/bee_icon.webp" alt="Foodabee app icon" class="w-10 h-10 rounded-md object-cover shadow-sm">
+          <span class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-on-surface leading-none" data-design-text-token="title-lg">Foodabee</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Creative Food Play</span>
+          </span>
+        </a>
 
-  
-  <!-- <script type="module" src="/src/js/app.js"></script> -->
-</body>
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#kitchen" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Kitchen</a>
+          <a href="#meet-bee" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Meet Bee</a>
+          <a href="#parents" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">For Parents</a>
+        </nav>
 
-</html>
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-with-icon -->
+          <a href="https://apps.apple.com/app/foodabee/id1518253939" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary font-label text-label-lg px-gutter-md md:px-gutter-lg py-gutter-sm md:py-gutter-md rounded-full shadow-sm hover:bg-light-primary-container hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-transform duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg">Get on iOS</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Hero Section -->
+      <section class="relative overflow-hidden bg-sky-tint py-gutter-xl md:py-section border-b border-confetti-blue/40">
+        <!-- Playful Confetti Dots -->
+        <span aria-hidden="true" class="hidden md:block absolute top-10 left-12 w-5 h-5 rounded-full bg-confetti-yellow"></span>
+        <span aria-hidden="true" class="hidden md:block absolute top-24 right-16 w-4 h-4 rounded-full bg-confetti-pink"></span>
+        <span aria-hidden="true" class="hidden md:block absolute bottom-12 left-1/3 w-3.5 h-3.5 rounded-full bg-confetti-green"></span>
+        <span aria-hidden="true" class="hidden md:block absolute bottom-16 right-12 w-6 h-6 rounded-full bg-confetti-blue/60"></span>
+
+        <div class="relative max-w-6xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-xl">
+          <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+            <!-- COMPONENT: badge-status -->
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-sm shadow-sm">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">verified_user</span>
+              <span data-design-text-token="label-sm">100% Ad-Free &amp; Safe · Ages 4+</span>
+            </span>
+
+            <!-- COMPONENT: typography-display -->
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">Make food &amp; grow your monster</h1>
+
+            <!-- COMPONENT: typography-body -->
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">Foodabee is where creative food play meets virtual pet fun. Meet Bee, a friendly blue monster who loves to be fed, nurtured, and delighted with your kitchen creations.</p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <!-- COMPONENT: button-primary -->
+              <a href="https://apps.apple.com/app/foodabee/id1518253939" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary font-label text-label-lg px-gutter-lg py-gutter-md rounded-full shadow-md hover:bg-light-primary-container hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-transform duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">phone_iphone</span>
+                <span data-design-text-token="label-lg">Download on the App Store</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#meet-bee" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg px-gutter-lg py-gutter-md rounded-full shadow-sm hover:brightness-105 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-transform duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">bakery_dining</span>
+                <span data-design-text-token="label-lg">Try Feeding Bee</span>
+              </a>
+            </div>
+
+            <!-- App Store Spec Strip -->
+            <div class="w-full bg-light-surface-container-lowest/90 rounded-lg p-gutter-md border border-confetti-blue/40 grid grid-cols-2 sm:grid-cols-4 gap-gutter-md shadow-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Age Rating</span>
+                <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">4+ Years</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Category</span>
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Education</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Devices</span>
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">iPad &amp; iPhone</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Foods to Make</span>
+                <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">20+</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Artwork -->
+          <div class="lg:col-span-6">
+            <div class="bg-light-surface-container-lowest rounded-xl p-gutter-md shadow-md border-2 border-confetti-blue flex flex-col gap-gutter-md">
+              <div class="relative rounded-lg overflow-hidden bg-sunny-tint p-gutter-xl flex items-center justify-center">
+                <span aria-hidden="true" class="absolute top-4 left-5 w-4 h-4 rounded-full bg-confetti-pink"></span>
+                <span aria-hidden="true" class="absolute top-6 right-6 w-5 h-5 rounded-full bg-confetti-blue"></span>
+                <span aria-hidden="true" class="absolute bottom-5 left-8 w-5 h-5 rounded-full bg-confetti-green"></span>
+                <span aria-hidden="true" class="absolute bottom-6 right-8 w-3.5 h-3.5 rounded-full bg-confetti-yellow"></span>
+                <img src="img/bee_icon.webp" alt="Foodabee: Creative Food Play official iOS app icon featuring Bee the blue monster" class="relative w-64 h-64 sm:w-72 sm:h-72 rounded-xl shadow-md object-cover">
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-sm pb-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-light-secondary text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">By Bluebear Technologies Ltd.</span>
+                </div>
+                <span class="font-mono text-mono-sm text-light-primary bg-sky-tint px-gutter-sm py-gutter-xs rounded-full tabular-nums" data-design-text-token="mono-sm">Ad-Free</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kitchen Stations Showcase -->
+      <section id="kitchen" class="bg-light-surface py-gutter-xl md:py-section">
+        <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm max-w-2xl">
+              <h2 class="font-headline text-headline-lg-mobile md:text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">The Ultimate Food Making App</h2>
+              <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">Choose from a huge selection of foods and drinks. Pour, whisk, frost, and decorate every dish your way.</p>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-sunny-tint border border-confetti-yellow font-label text-label-md text-light-secondary self-start md:self-auto" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-light-secondary text-title-md" aria-hidden="true">bakery_dining</span>
+              <span>3 Creative Stations</span>
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-sm border-2 border-confetti-blue flex flex-col gap-gutter-md hover:-translate-y-1 transition-transform duration-state-change ease-state-change">
+              <div class="w-full h-72 rounded-md bg-sky-tint p-gutter-sm overflow-hidden flex items-center justify-center">
+                <img src="img/shot_slushie.webp" alt="Foodabee iPad screenshot showing a rainbow layered slushie with smiley face sticker and purple straw" class="w-full h-full object-contain">
+              </div>
+              <header class="flex flex-col items-start gap-gutter-xs">
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-sky-tint font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Stickers &amp; Straws</span>
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Rainbow Slushie Bar</h3>
+              </header>
+              <div class="flex-1">
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Pour vibrant rainbow layers, pick silly cup stickers, and top off your drink with colorful straws.</p>
+              </div>
+            </article>
+
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-sm border-2 border-confetti-yellow flex flex-col gap-gutter-md hover:-translate-y-1 transition-transform duration-state-change ease-state-change">
+              <div class="w-full h-72 rounded-md bg-sunny-tint p-gutter-sm overflow-hidden flex items-center justify-center">
+                <img src="img/shot_baking.webp" alt="Foodabee iPad screenshot showing milk pouring into a mixing bowl with flour, eggs, and a whisk" class="w-full h-full object-contain">
+              </div>
+              <header class="flex flex-col items-start gap-gutter-xs">
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-sunny-tint font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Mix &amp; Whisk</span>
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Hands-On Baking Prep</h3>
+              </header>
+              <div class="flex-1">
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Pour milk, crack eggs, and whisk flour in a real-feeling kitchen built for curious little hands.</p>
+              </div>
+            </article>
+
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-sm border-2 border-confetti-pink flex flex-col gap-gutter-md hover:-translate-y-1 transition-transform duration-state-change ease-state-change">
+              <div class="w-full h-72 rounded-md bg-berry-tint p-gutter-sm overflow-hidden flex items-center justify-center">
+                <img src="img/shot_cupcake.webp" alt="Foodabee iPad screenshot showing a chocolate frosted cupcake with sprinkles in a polka-dot wrapper" class="w-full h-full object-contain">
+              </div>
+              <header class="flex flex-col items-start gap-gutter-xs">
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-berry-tint font-label text-label-sm text-berry-accent" data-design-text-token="label-sm">Frost &amp; Decorate</span>
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Cupcake Studio</h3>
+              </header>
+              <div class="flex-1">
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Swirl rich chocolate frosting, scatter bright sprinkles, and create treats that help Bee level up.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Meet Bee & Interactive Feed Demo -->
+      <section id="meet-bee" class="bg-mint-tint py-gutter-xl md:py-section border-y border-confetti-green/40">
+        <div class="max-w-6xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-xl">
+          <div class="lg:col-span-7">
+            <div class="bg-light-surface-container-lowest rounded-xl p-gutter-md shadow-md border-2 border-confetti-green flex flex-col gap-gutter-md">
+              <div class="rounded-lg overflow-hidden bg-sky-tint p-gutter-sm flex items-center justify-center h-80 sm:h-96">
+                <img src="img/shot_bee.webp" alt="Foodabee iPad screenshot showing Bee on his green meadow with 50 stars, level 8, and a basket of treats" class="w-full h-full object-contain">
+              </div>
+              <!-- Live Growth Meter -->
+              <div class="bg-sunny-tint rounded-lg p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md border border-confetti-yellow">
+                <div class="flex items-center gap-gutter-sm">
+                  <!-- COMPONENT: badge-numeric -->
+                  <span id="bee-level-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-9 h-9 px-gutter-sm rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg tabular-nums shadow-sm">
+                    <span data-design-text-token="label-lg">Lv 8</span>
+                  </span>
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Bee&#39;s Growth Meter</span>
+                    <span id="bee-reaction-text" class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Pick a treat to feed Bee!</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="w-36 h-3 rounded-full bg-light-surface-container-lowest overflow-hidden border border-confetti-yellow">
+                    <div id="bee-progress-bar" class="h-full bg-light-tertiary-container rounded-full transition-transform duration-state-change ease-state-change" style="width: 55%;"></div>
+                  </div>
+                  <span id="bee-star-count" class="font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">50 ★</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <h2 class="font-headline text-headline-lg-mobile md:text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">Feed Your Monster to Make It Grow</h2>
+              <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">In Foodabee, children care for Bee by creating food, watching him grow, and discovering how play leads to progress.</p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Try serving Bee a snack:</span>
+              <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-gutter-sm">
+                <button type="button" data-treat="Rainbow Slushie" data-stars="10" class="feed-bee-btn flex items-center justify-between gap-gutter-md bg-light-surface-container-lowest hover:bg-sky-tint border-2 border-confetti-blue rounded-lg px-gutter-md py-gutter-md text-left shadow-sm hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-transform duration-state-change ease-state-change">
+                  <span class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">local_bar</span>
+                    <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Serve Rainbow Slushie</span>
+                  </span>
+                  <span class="font-label text-label-sm bg-sky-tint text-light-primary px-gutter-sm py-gutter-xs rounded-full tabular-nums" data-design-text-token="label-sm">+10 ★</span>
+                </button>
+
+                <button type="button" data-treat="Chocolate Cupcake" data-stars="15" class="feed-bee-btn flex items-center justify-between gap-gutter-md bg-light-surface-container-lowest hover:bg-berry-tint border-2 border-confetti-pink rounded-lg px-gutter-md py-gutter-md text-left shadow-sm hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-transform duration-state-change ease-state-change">
+                  <span class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-berry-accent text-title-lg" aria-hidden="true">cake</span>
+                    <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Serve Chocolate Cupcake</span>
+                  </span>
+                  <span class="font-label text-label-sm bg-berry-tint text-berry-accent px-gutter-sm py-gutter-xs rounded-full tabular-nums" data-design-text-token="label-sm">+15 ★</span>
+                </button>
+
+                <button type="button" data-treat="Cheesy Pizza" data-stars="20" class="feed-bee-btn flex items-center justify-between gap-gutter-md bg-light-surface-container-lowest hover:bg-sunny-tint border-2 border-confetti-yellow rounded-lg px-gutter-md py-gutter-md text-left shadow-sm hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-transform duration-state-change ease-state-change">
+                  <span class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-light-secondary text-title-lg" aria-hidden="true">local_pizza</span>
+                    <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Serve Cheesy Pizza</span>
+                  </span>
+                  <span class="font-label text-label-sm bg-sunny-tint text-light-secondary px-gutter-sm py-gutter-xs rounded-full tabular-nums" data-design-text-token="label-sm">+20 ★</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why Parents Love Foodabee -->
+      <section id="parents" class="bg-light-surface py-gutter-xl md:py-section">
+        <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <h2 class="font-headline text-headline-lg-mobile md:text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">Why Parents Love Foodabee</h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">Thoughtfully crafted for kids of all ages so families can hand over the iPad or iPhone with total peace of mind.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <div class="h-full bg-mint-tint rounded-xl p-gutter-lg border-2 border-confetti-green flex items-start gap-gutter-md">
+              <span class="w-12 h-12 rounded-md bg-light-surface-container-lowest text-light-tertiary flex items-center justify-center shrink-0 shadow-sm">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shield_lock</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">100% Ad-Free &amp; Safe</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">No third-party ads or pop-ups—just uninterrupted creative kitchen play.</p>
+              </div>
+            </div>
+
+            <div class="h-full bg-sky-tint rounded-xl p-gutter-lg border-2 border-confetti-blue flex items-start gap-gutter-md">
+              <span class="w-12 h-12 rounded-md bg-light-surface-container-lowest text-light-primary flex items-center justify-center shrink-0 shadow-sm">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">payments</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">No Sneaky Purchases</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Anything to buy sits behind a grown-up gate, so little fingers can&#39;t spend by accident.</p>
+              </div>
+            </div>
+
+            <div class="h-full bg-sunny-tint rounded-xl p-gutter-lg border-2 border-confetti-yellow flex items-start gap-gutter-md">
+              <span class="w-12 h-12 rounded-md bg-light-surface-container-lowest text-light-secondary flex items-center justify-center shrink-0 shadow-sm">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">school</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Educational Play for Ages 4+</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Builds early sequencing, cause-and-effect understanding, and nurturing habits by caring for Bee.</p>
+              </div>
+            </div>
+
+            <div class="h-full bg-berry-tint rounded-xl p-gutter-lg border-2 border-confetti-pink flex items-start gap-gutter-md">
+              <span class="w-12 h-12 rounded-md bg-light-surface-container-lowest text-berry-accent flex items-center justify-center shrink-0 shadow-sm">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">tablet_mac</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Built for iPad &amp; iPhone</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Tactile touch controls designed for iOS, and big, friendly buttons that small hands can manage.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- App Store Download CTA Banner -->
+      <section id="download" class="bg-light-surface pb-gutter-xl md:pb-section">
+        <div class="max-w-6xl mx-auto px-page-margin">
+          <div class="relative overflow-hidden bg-light-primary text-light-on-primary rounded-xl p-gutter-xl md:p-section shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-xl">
+            <span aria-hidden="true" class="hidden md:block absolute top-5 right-1/3 w-4 h-4 rounded-full bg-confetti-yellow"></span>
+            <span aria-hidden="true" class="hidden md:block absolute bottom-5 left-1/2 w-3.5 h-3.5 rounded-full bg-confetti-pink"></span>
+            <div class="relative flex flex-col gap-gutter-sm max-w-xl">
+              <h2 class="font-headline text-headline-lg-mobile md:text-display-md text-light-on-primary text-balance" data-design-text-token="display-md">Ready to Cook with Bee?</h2>
+              <p class="font-body text-body-lg text-light-on-primary text-pretty" data-design-text-token="body-lg">Download Foodabee: Creative Food Play on the iOS App Store for iPad and iPhone.</p>
+            </div>
+            <div class="relative flex flex-wrap items-center gap-gutter-md shrink-0">
+              <a href="#top" class="inline-flex items-center justify-center gap-gutter-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg px-gutter-lg py-gutter-md rounded-full shadow-md hover:brightness-105 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary transition-transform duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                <span data-design-text-token="label-lg">Download for iOS</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light-surface-container-low border-t border-light-outline-variant/50 py-gutter-xl">
+      <div class="max-w-6xl mx-auto px-page-margin flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Foodabee®: Creative Food Play</span>
+          <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Developed by Bluebear Technologies Ltd.</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-lg">
+          <a href="#parents" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Parent Safety</a>
+          <a href="#kitchen" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Kitchen Features</a>
+          <a href="/foodabee_support.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">App Support</a>
+          <a href="/privacy.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">Privacy</a>
+          <a href="/terms.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">Terms</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var stars = 50;
+      var level = 8;
+      var starEl = document.getElementById('bee-star-count');
+      var levelBadgeEl = document.getElementById('bee-level-badge');
+      var reactionEl = document.getElementById('bee-reaction-text');
+      var progressEl = document.getElementById('bee-progress-bar');
+      var buttons = document.querySelectorAll('.feed-bee-btn');
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var treat = btn.getAttribute('data-treat') || 'Snack';
+          var add = parseInt(btn.getAttribute('data-stars') || '10', 10);
+          stars += add;
+          if (stars >= 100) {
+            stars -= 100;
+            level += 1;
+            if (reactionEl) {
+              reactionEl.textContent = 'Yay! Bee loved the ' + treat + ' and grew to Level ' + level + '!';
+            }
+          } else if (reactionEl) {
+            reactionEl.textContent = 'Yum! Bee enjoyed the ' + treat + ' (+' + add + ' stars)!';
+          }
+          if (starEl) {
+            starEl.textContent = stars + ' ★';
+          }
+          if (levelBadgeEl) {
+            levelBadgeEl.innerHTML = '<span data-design-text-token="label-lg">Lv ' + level + '</span>';
+          }
+          if (progressEl) {
+            progressEl.style.width = Math.max(10, Math.min(100, stars)) + '%';
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
